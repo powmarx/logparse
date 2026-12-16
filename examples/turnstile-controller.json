@@ -1,0 +1,50 @@
+{
+  "patterns": [
+    {
+      "name": "turnstile_error",
+      "regex": "^(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}) \\| (?P<severity>[A-Z]{3}) \\| (?P<device_id>[\\w-]+) \\| (?P<message>.*\\bcode=(?P<error_code>[A-Z]\\d+)\\b.*)$",
+      "event_type": "error",
+      "priority": 100
+    },
+    {
+      "name": "turnstile_pass",
+      "regex": "^(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}) \\| (?P<severity>[A-Z]{3}) \\| (?P<device_id>[\\w-]+) \\| (?P<message>PASS ticket=(?P<command_name>T-\\d+).*)$",
+      "event_type": "passage",
+      "priority": 200
+    },
+    {
+      "name": "turnstile_line",
+      "regex": "^(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}) \\| (?P<severity>[A-Z]{3}) \\| (?P<device_id>[\\w-]+) \\| (?P<message>.*)$",
+      "event_type": "info",
+      "priority": 900
+    }
+  ],
+  "settings": {
+    "severity_mapping": {
+      "INF": "info",
+      "WRN": "warning",
+      "ERR": "error",
+      "DBG": "debug"
+    },
+    "dedup_threshold": 3,
+    "group_time_window_ms": 5000,
+    "grouping_rules": [
+      {
+        "name": "rejection_then_lock",
+        "start_pattern": "ticket rejected",
+        "continuation_patterns": [
+          "gate locked"
+        ],
+        "time_window_ms": 2000
+      },
+      {
+        "name": "stall_then_close",
+        "start_pattern": "motor stalled",
+        "continuation_patterns": [
+          "closed for maintenance"
+        ],
+        "time_window_ms": 2000
+      }
+    ]
+  }
+}

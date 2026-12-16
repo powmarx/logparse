@@ -1,0 +1,15 @@
+Dec 14 02:14:07 web01 systemd[1]: Started Nightly backup timer.
+Dec 14 02:14:07 web01 backupd[2210]: INFO backup job started for volume /srv/data
+Dec 14 02:15:41 web01 backupd[2210]: INFO copied 18422 files (3.7 GiB)
+Dec 14 02:15:41 web01 backupd[2210]: INFO backup job finished in 94 s
+Dec 14 03:00:01 web01 cron[812]: (root) CMD (/usr/local/bin/rotate-logs)
+Dec 14 03:00:02 web01 logrotate[3055]: WARNING log file /var/log/app.log is missing, skipping
+Dec 14 06:22:18 web01 sshd[4410]: Accepted publickey for deploy from 192.0.2.17 port 51422 ssh2
+Dec 14 06:22:19 web01 sshd[4410]: pam_unix(sshd:session): session opened for user deploy
+Dec 14 06:40:55 web01 sshd[4477]: Failed password for invalid user admin from 198.51.100.23 port 40311 ssh2
+Dec 14 06:40:57 web01 sshd[4477]: Failed password for invalid user admin from 198.51.100.23 port 40311 ssh2
+Dec 14 06:40:59 web01 sshd[4477]: Failed password for invalid user admin from 198.51.100.23 port 40311 ssh2
+Dec 14 06:41:01 web01 sshd[4477]: Connection closed by invalid user admin 198.51.100.23 port 40311 [preauth]
+Dec 14 07:10:33 web01 kernel: ERROR disk sdb: read error on sector 918273
+Dec 14 07:10:33 web01 kernel: Buffer I/O error on dev sdb1, logical block 114784
+Dec 14 07:10:34 web01 smartd[640]: CRITICAL Device: /dev/sdb, 12 Currently unreadable sectors

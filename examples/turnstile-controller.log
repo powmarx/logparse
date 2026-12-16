@@ -1,0 +1,17 @@
+2026-12-15 07:30:00.000 | INF | CTRL-01 | controller started, firmware 3.2.0
+2026-12-15 07:30:00.412 | INF | GATE-A | lane opened for entry
+2026-12-15 07:30:04.118 | INF | GATE-A | PASS ticket=T-100231 direction=in
+2026-12-15 07:30:06.903 | INF | GATE-B | PASS ticket=T-100232 direction=in
+2026-12-15 07:30:09.551 | WRN | GATE-B | ticket T-100232 read slowly, retry 1
+2026-12-15 07:30:15.020 | ERR | GATE-A | ticket rejected code=E12 reason=expired ticket=T-099874
+2026-12-15 07:30:15.300 | INF | GATE-A | gate locked after rejection
+2026-12-15 07:30:21.744 | INF | GATE-A | PASS ticket=T-100233 direction=in
+2026-12-15 07:30:30.000 | DBG | CTRL-01 | heartbeat ok, 2 lanes online
+2026-12-15 07:30:30.002 | DBG | CTRL-01 | heartbeat ok, 2 lanes online
+2026-12-15 07:30:30.004 | DBG | CTRL-01 | heartbeat ok, 2 lanes online
+2026-12-15 07:30:30.006 | DBG | CTRL-01 | heartbeat ok, 2 lanes online
+2026-12-15 07:30:42.390 | ERR | GATE-B | motor stalled code=E31 reason=obstruction
+    sensor state: entry=blocked exit=clear
+    motor current: 4.8 A (limit 3.5 A)
+2026-12-15 07:30:43.010 | WRN | GATE-B | lane closed for maintenance
+2026-12-15 07:31:02.655 | INF | GATE-A | PASS ticket=T-100234 direction=out

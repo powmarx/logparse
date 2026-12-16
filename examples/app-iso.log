@@ -1,0 +1,17 @@
+2026-12-15T08:00:00.112Z INFO orders-api starting, version 2.4.1
+2026-12-15T08:00:00.480Z INFO connected to database pool (size=10)
+2026-12-15T08:00:01.003Z DEBUG loaded 42 routes
+2026-12-15T08:00:05.271Z INFO POST /api/orders 201 38ms order_id=ord_7f3a
+2026-12-15T08:00:07.914Z INFO POST /api/orders 201 41ms order_id=ord_7f3b
+2026-12-15T08:00:09.350Z WARN POST /api/orders 409 12ms order_id=ord_7f3b duplicate idempotency key
+2026-12-15T08:00:12.660Z INFO GET /api/orders/ord_7f3a 200 6ms
+2026-12-15T08:01:44.208Z ERROR payment capture failed order_id=ord_7f3c
+Traceback (most recent call last):
+  File "orders/payments.py", line 88, in capture
+    raise PaymentGatewayTimeout("gateway did not respond in 5 s")
+PaymentGatewayTimeout: gateway did not respond in 5 s
+2026-12-15T08:01:44.210Z INFO retrying payment capture order_id=ord_7f3c attempt=2
+2026-12-15T08:01:49.775Z ERROR payment capture failed order_id=ord_7f3c attempt=2
+2026-12-15T08:01:49.776Z CRITICAL order ord_7f3c moved to manual review
+2026-12-15T08:02:30.019+00:00 INFO GET /healthz 200 1ms
+2026-12-15 08:03:10 INFO queue worker heartbeat
