@@ -15,3 +15,15 @@ venv/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Secrets and local environment
+.env
+.env.*
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
